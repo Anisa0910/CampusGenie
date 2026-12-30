@@ -1,0 +1,6 @@
+{
+  "name": "CampusGenie",
+  "description": "AI-powered smart campus assistant combining open-ended conversational help with college-grounded document search, study planning, campus events, and notice scanning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

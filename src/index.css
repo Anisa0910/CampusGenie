@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --cg-bg-main: #090d1a;
+    --cg-bg-secondary: #10172a;
+    --cg-bg-card: #151e33;
+    --cg-bg-elevated: #1b2640;
+    --cg-accent-purple: #8b5cf6;
+    --cg-accent-blue: #3b82f6;
+    --cg-text-primary: #f8fafc;
+    --cg-text-secondary: #a1aabd;
+    --cg-border: rgba(255, 255, 255, 0.08);
+    --cg-border-strong: rgba(255, 255, 255, 0.14);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    background-color: var(--cg-bg-main);
+    color: var(--cg-text-primary);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Refined dark scrollbars */
+  .dark ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(161, 170, 189, 0.22);
+    border-radius: 9999px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(161, 170, 189, 0.36);
+  }
+}
+
+@utility cg-auth-canvas {
+  background-image:
+    radial-gradient(680px 340px at 14% -4%, rgba(139, 92, 246, 0.11), transparent 72%),
+    radial-gradient(620px 320px at 88% 8%, rgba(59, 130, 246, 0.09), transparent 72%);
+}
+
+@utility cg-primary-gradient {
+  background-image: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  &:hover:not(:disabled) {
+    background-image: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+  }
+}
+
+@utility cg-input {
+  min-height: 44px;
+  width: 100%;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgb(203 213 225);
+  background-color: #ffffff;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: rgb(15 23 42);
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+
+  &::placeholder {
+    color: rgb(148 163 184);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .dark & {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: #10172a;
+    color: #f8fafc;
+  }
+
+  .dark &::placeholder {
+    color: #64748b;
+  }
+
+  .dark &:hover:not(:disabled):not(:focus) {
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .dark &:focus {
+    border-color: #8b5cf6;
+    background-color: #10172a;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+  }
+}
+
+@utility cg-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgb(226 232 240);
+  background-color: #ffffff;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgb(51 65 85);
+  white-space: nowrap;
+  transition-property: color, background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover:not(:disabled) {
+    background-color: rgb(248 250 252);
+    border-color: rgb(203 213 225);
+    color: rgb(15 23 42);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .dark & {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: #1b2640;
+    color: #f8fafc;
+  }
+
+  .dark &:hover:not(:disabled) {
+    border-color: rgba(139, 92, 246, 0.45);
+    background-color: #212e4d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
